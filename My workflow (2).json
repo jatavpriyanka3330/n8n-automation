@@ -1,0 +1,200 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -352,
+        0
+      ],
+      "id": "7772a38e-4c15-4883-9542-df5559aa24de",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "8f04deb8-c866-4c1d-ab60-e418f0bb6966",
+              "name": "username",
+              "value": "ai_founder_01",
+              "type": "string"
+            },
+            {
+              "id": "d4591fed-4bce-4eb5-aa68-77cf3d00339a",
+              "name": "bio",
+              "value": "Helping startups grow with AI automation",
+              "type": "string"
+            },
+            {
+              "id": "f96dc390-7322-44dc-843d-35804fc50658",
+              "name": "message",
+              "value": "Hey, I saw your profile in AI space. Curious if you're exploring automation tools?",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -160,
+        0
+      ],
+      "id": "33f832bb-fbc4-4c91-8259-afd720b423ba",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "https://docs.google.com/spreadsheets/d/15wud24n3f2CepzIyJeKADlVZEQdhnTk5xat1lDqVbpY/edit?gid=0#gid=0",
+          "mode": "url"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Sheet1",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "bio": "Helping startups grow with AI automation",
+            "username": "ai_founder_01",
+            "message": "Hey, I saw your profile in AI space. Curious if you're exploring automation tools?\t"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "username",
+              "displayName": "username",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "bio",
+              "displayName": "bio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "message",
+              "displayName": "message",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        16,
+        0
+      ],
+      "id": "b6b8e233-11c7-4d37-9603-604c0c8956ad",
+      "name": "Append row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "ydxTvHipcz66fRCH",
+          "name": "Google Sheets OAuth2 API"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "priyankajatav956@gmail.com",
+        "subject": "Test Email from n8n",
+        "message": "=Hey,  This is a test message from my automation workflow.  Username: {{ $json.username }} Bio: {{ $json.bio }} Message: {{ $json.message }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "e42288f0-21e6-427c-895c-7fd94e725751",
+      "name": "Send a message",
+      "webhookId": "17bd8677-7b4d-481b-9810-6d2481fc4d16",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "PL6f63RLMz51WTQO",
+          "name": "Gmail OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7a1f329f-7e86-4222-b2d7-0f6916aba1aa",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c1b1bae0cec43b090ebe5aa5560f82588066f23307038a9dd61decb460b01c4e"
+  },
+  "id": "a3RqJtB0zOwxk4hz",
+  "tags": []
+}
